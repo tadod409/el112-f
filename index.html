@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en" xml:lang="en">
+<head>
+    <title>[EL112] Communication Skills in English (2)</title>
+    <link rel="shortcut icon" href="https://olexam.arabou.edu.kw/theme/image.php/boost/theme/1770547242/favicon" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" type="text/css" href="https://olexam.arabou.edu.kw/theme/styles.php/boost/1770547242_1770279684/all" />
+    
+    <style>
+        /* تنسيقات الأسئلة */
+        .que.correct { border: 2px solid #28a745 !important; background-color: #fafffa !important; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        .que.incorrect { border: 2px solid #dc3545 !important; background-color: #fffafa !important; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        .que.not-answered { border: 1px solid #ddd; padding: 15px; border-radius: 8px; margin-bottom: 20px; background: #fff; }
+        .outcome { margin-top: 15px; padding: 10px; border-top: 1px solid #eee; background-color: #f9f9f9; }
+        .rightanswer { color: #28a745; font-weight: bold; }
+        .btn-check-answer { margin-top: 10px; cursor: pointer; padding: 5px 15px; background: #3961c5; color: #fff; border: none; border-radius: 4px; }
+        .btn-check-answer:hover { background: #2647a0; }
+        .btn-check-answer:disabled { background: #ccc; cursor: not-allowed; }
+
+        /* تصميم القائمة الجانبية (Quiz Navigation) المطابق لمودل */
+        #quiz-nav .qnbutton {
+            position: relative;
+            display: inline-block;
+            width: 35px;
+            height: 45px;
+            margin: 0 4px 12px 4px;
+            padding: 0;
+            line-height: 32px;
+            text-align: center;
+            background-color: #fff;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            vertical-align: top;
+        }
+
+        #quiz-nav .qnbutton .trafficlight {
+            display: block;
+            background-color: #fff;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 12px;
+            border-top: 1px solid #bbb;
+            border-radius: 0 0 4px 4px;
+        }
+
+        /* حالة الإجابة الصحيحة في القائمة */
+        #quiz-nav .qnbutton.correct { border-color: #28a745; }
+        #quiz-nav .qnbutton.correct .trafficlight { background-color: #28a745; border-top-color: #28a745; }
+
+        /* حالة الإجابة الخاطئة في القائمة */
+        #quiz-nav .qnbutton.incorrect { border-color: #dc3545; }
+        #quiz-nav .qnbutton.incorrect .trafficlight { background-color: #dc3545; border-top-color: #dc3545; }
+
+        .answer label { cursor: pointer; display: block; width: 100%; padding: 5px; }
+        .sticky-nav { position: sticky; top: 90px; }
+    </style>
+</head>
+
+<body id="page-mod-quiz-review" class="format-topics path-mod path-mod-quiz chrome dir-ltr lang-en yui-skin-sam yui3-skin-sam olexam-arabou-edu-kw pagelayout-secure">
+
+<div id="page-wrapper">
+    <nav class="navbar fixed-top bg-body navbar-expand">
+        <div class="container-fluid">
+            <div class="navbar-brand d-flex align-items-center m-0 p-0 aabtn">
+                <img src="https://i.ibb.co/7dkf0WH4/AOU-Logo-Navy-Blue-RGB-AW.png" class="logo me-1" alt="AOU Logo" style="height:30px;">
+               EL112 FINAL C21_AOU Olexam
+            </div>
+        </div>
+    </nav>
+
+    <div id="page" class="container-fluid" style="margin-top: 80px;">
+        <header id="page-header" class="row">
+            <div class="col-12 py-3">
+                <h1>[EL112] Communication Skills in English (2)</h1>
+            </div>
+        </header>
+
+        <div id="page-content" class="row">
+            <div id="region-main-box" class="col-md-9">
+                <div id="questions-container"></div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="sticky-nav">
+                    <section id="mod_quiz_navblock" class="block block_fake card mb-3">
+                        <div class="card-body p-3">
+                            <h3 class="h5 card-title d-inline">Quiz navigation</h3>
+                            <div class="card-text content mt-3">
+                                <div id="quiz-nav" class="qn_buttons clearfix allquestionsononepage">
+                                    </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const rawData = [
+    
+
+    ["The team had to _____ several obstacles before completing the project on time.", ["leave", "have", "overcome", "ignore"], 2],
+    ["Don’t take the _______ of putting all your eggs in one basket.", ["risk", "uncertainty", "happiness", "safety"], 0],
+    ["We have a _______ of teachers. We need at least three more.", ["shortage", "reliance", "abundance", "surplus"], 0],
+    ["Improving ____________ means being able to understand information, think about different viewpoints, and make good decisions.", ["mentorship", "guidance", "critical thinking", "repetition"], 2],
+    ["The new manager’s _______ policies will certainly lead to a decrease in the company’ revenues.", ["problematic", "beneficial", "effective", "efficient"], 0],
+    ["____________ is when you keep doing something over and over again to get better at it.", ["collaboration", "repetition", "literacy", "mentorship"], 1],
+    ["The main goal of ____________ is to help people learn and gain knowledge through organized teaching.", ["tradition", "education", "guidance", "methodology"], 1],
+    ["The study of the _____ of the universe captivates scientists worldwide.", ["dimension", "origin", "statistics", "worry beads"], 1],
+    ["Can you please _______ the meaning of the new vocabulary in simpler terms?", ["expound", "deny", "elaborate", "explain"], 3],
+    ["He couldn’t control his _______ during his mother’s farewell ceremony.", ["emotions", "belongings", "strategies", "colleagues"], 0],
+    ["My sister likes ............. but I like watching films.", ["painted", "paints", "paint", "painting"], 3],
+    ["Which sentence is grammatically incorrect?", ["The sun is shining brightly.", "I want to be an astronaut.", "She saw the movie last night.", "He is playing a piano."], 3],
+    ["New York is a city in ........ USA.", ["no (zero) article", "an", "the", "a"], 2],
+    ["By 2024, Mr. Sami ------------ in this school for 20 years. He joined it in 2004 and he is still working there.", ["would work", "will have been working", "have worked", "worked"], 1],
+    ["Drivers ------------ respect traffic rules.", ["shouldn't", "must", "can’t", "can"], 1],
+    ["Are you looking for ......... key? It’s in your pocket.", ["an", "a", "the", "no (zero) article"], 2],
+    ["Choose the appropriate prefix for the word 'Do'", ["Non-", "Dis-", "Im-", "Un-"], 3],
+    ["Most people can’t imagine ------------ without mobile phones anymore.", ["lives", "living", "live", "to live"], 1],
+    ["Smart phones are considerably ------------ popular today than ten years ago.", ["much", "lesser", "more", "rather"], 2],
+    ["He makes ------------ less money than his brother.", ["slightly", "slight", "slightest", "slighter"], 0],
+    ["_______ in the subway made it difficult to find a seat.", ["solitude", "overcrowding", "vacancy", "spaciousness"], 1],
+    ["To make sure this project finishes on time, we need strong ____________, where everyone adds their skills and ideas to our shared goal.", ["guidance", "critical thinking", "creativity", "collaboration"], 3],
+    ["She began to _______ the accuracy of the information after hearing conflicting reports.", ["resend", "claim", "doubt", "confirm"], 2],
+    ["As a/an _____, Ahmed belonged to a generation marked by technological advancements and rapid social change.", ["doctor", "nurse", "millennial", "engineer"], 2],
+    ["_______ materials will certainly reduce waste.", ["Generating", "Mistreating", "Disposing", "Reusing"], 3],
+    ["I suggest using this _______ for learning English.", ["recipe", "key", "app", "bank"], 2],
+    ["In today's world, knowing how to use digital tools and platforms is important for effective communication and getting information. This is called ____________.", ["Digital illiteracy", "Digital literacy", "Digital pharmacy", "Digital mentorship"], 1],
+    ["The prefix ........ is used to make opposites.", ["over-", "re-", "under-", "dis-"], 3],
+    ["I don’t expect it ------------ because it is sunny and the sky is clear.", ["raining", "to rain", "rain", "rained"], 1],
+    ["The prefix ......... is used to indicate too much of something.", ["under-", "over-", "un-", "re-"], 1],
+    ["In 2025, my brother ........... international law at the University.", ["studying", "will be studying", "study", "studies"], 1],
+    ["I love to eat .............. fruit.", ["One", "A", "Zero article", "The"], 2],
+    ["Which prefix is used to mean before or in advance?", ["Ex-", "Anti-", "Pre-", "Sub-"], 2],
+    ["By next November, I ------------ my English language course EL112.", ["will have been finishing", "finished", "would finish", "will have finished"], 3],
+    ["I like reading ........ short stories.", ["an", "the", "no (zero) article", "a"], 2],
+    ["Facing a difficult _______ can lead to personal growth and development.", ["information", "situation", "stock", "initiative"], 1],
+    ["I used a _______ to mend the torn fabric. My mum taught me how to do this when I was young.", ["spoon", "fork", "needle", "knife"], 2],
+    ["In a healthy debate, it's crucial to consider various _______ before drawing conclusions.", ["regulations", "explanations", "agreements", "arguments"], 3],
+    ["Can you _______ how this machine operates? I'm having trouble understanding.", ["explain", "interchange", "operate", "demolish"], 0],
+    ["Leaving trash behind in public areas demonstrates _______ behavior harmful to the environment.", ["accountable", "sustainable", "ethical", "irresponsible"], 3],
+    ["The internet has made communication a/an _____ occurrence.", ["millennial", "much", "statistical", "global"], 3],
+    ["The traffic light turned green, giving us the _______to proceed.", ["signal", "zipper", "tsunami", "needle"], 0],
+    ["Have you ever been to ........ Paris?", ["a", "the", "no (zero) article", "an"], 2],
+    ["I know you will not believe it. I hate ------------ video games very much.", ["plays", "played", "play", "playing"], 3],
+    ["You ------------ wear pyjamas to a wedding.", ["must", "can", "have to", "can’t"], 3],
+    ["The food here is awful. I don’t think people in this restaurant ------------ cook.", ["have to", "can’t", "can", "shouldn't"], 2],
+    ["....... ant is ....... insect.", ["an / the", "an / an", "an / a", "a / an"], 1],
+    ["She adopted .............. adorable puppy from the shelter.", ["An", "The", "Zero article", "A"], 0],
+    ["I need to _______ the battery of my mobile phone before leaving.", ["cultivate", "neglect", "resend", "recharge"], 3],
+    ["The way society changes over time is closely connected to how technology changes affecting our lives, work, and connections. This is because of ____________.", ["Information", "Collaboration", "Education", "Digital technology"], 3],
+    ["Many poor regions worldwide suffer from a _______ of clean drinking water.", ["surplus", "abundance", "lack", "plentiful"], 2],
+    ["Making sure everyone has the same opportunities, no matter where they come from, is important for creating a fair society. This is called a/an ____________ society.", ["equal", "obsolete", "traditional", "educational"], 0],
+    ["A lot of factories in this area do not follow strict regulations to reduce air and water _______.", ["preservation", "pollution", "conservation", "recycling"], 1],
+    ["Don’t trust advertisers who _______ the benefits of their products to attract customers.", ["minimize", "understate", "exaggerate", "downplay"], 2],
+    ["By the second half of 2024, we ............ the project.", ["finish", "will have finished", "have finished", "finished"], 1],
+    ["Sorry, I forgot ------------ you yesterday after missing your two phone calls.", ["calls", "called", "call", "to call"], 3],
+    ["A far ------------ number of people live in cities than in towns.", ["higher", "high", "the highest", "highest"], 0],
+    ["It is disrespectful to use your phone to text and chat during lectures. This ------------ be allowed.", ["should", "may", "shouldn’t", "might"], 2],
+    ["You ------------ speak Arabic to live in Kuwait. Most people speak English.", ["don't have to", "can", "can’t", "must"], 0],
+    ["The prefix ....... is used to indicate doing something again.", ["under-", "re-", "over-", "un-"], 1],
+    ["Which sentence correctly uses the simple present tense?", ["She visited Paris last summer.", "She is eating lunch when the phone rang.", "She goes to the gym twice a week.", "he has seen that movie three times."], 2],
+    ["The company's success was evident in its _____, showing an increase in profits over the last fiscal year.", ["much", "worry beads", "statistics", "origin"], 2],
+    ["Climate change is a _______ issue requiring collective action from all nations.", ["local", "global", "national", "regional"], 1],
+    ["If someone can come up with new and useful ideas in different situations, it shows their ____________.", ["mentorship", "traditions", "digital technology", "creativity"], 3],
+    ["With just a few clicks, you can find a lot of information _______.", ["internet", "network", "cyberspace", "online"], 3],
+    ["You are not allowed ------------ class without taking permission from your teacher.", ["leave", "leaves", "leaving", "to leave"], 3],
+    ["I advise you ------------ hard and be serious about your future.", ["working", "to work", "workedt", "work"], 1],
+    ["A prefix is a group of letters added to the beginning of a word to change its meaning.", ["False", "True"], 1],
+    ["You need to take ........ umbrella. It’s raining heavily outside.", ["an", "a", "some", "no (zero) article"], 0],
+    ["My teacher intends .......... this technique in future classes.", ["using", "uses", "to use", "use"], 2],
+    ["The village was located too _____ from the city for daily commuting.", ["far", "dimensional", "good", "bad"], 0],
+    ["Next week, Ahmed ------------ a one-week holiday in Egypt.", ["is spending", "will be spending", "spend", "spends"], 1],
+    ["This is a ......... course.", ["tenth-week", "tens-week", "ten-weeks", "ten-week"], 3],
+    ["Most teachers nowadays like ------------ digital technology while teaching.", ["uses", "using", "use", "used"], 1],
+    ["We visited .............. Eiffel Tower during our vacation in Paris.", ["Zero article", "A", "An", "The"], 3],
+    ["He will be in his office in ....... hour. Would you kindly wait for him?", ["no (zero) article", "a", "an", "the"], 2],
+    ["We should challenge societal _______ and strive for equality among people.", ["judgments", "prejudices", "biographies", "opinions"], 1],
+    ["Choose the correct sentence?", ["I saw an interesting movie yesterday.", "I saw a interesting movie yesterday.", "I saw interesting movie yesterday.", "I saw the interesting movie yesterday."], 0],
+    ["_______ in the city has led to increased traffic and housing shortages..", ["Preservation", "Recycling", "Overpopulation", "Overuse"], 2],
+    ["_______ in the lake has drastically reduced the fish population.", ["Overpopulation", "Recycling", "Overfishing", "Preservation"], 2],
+    ["She decided ............ two miles every day.", ["to run", "runs", "run", "running"], 0],
+    ["The plane crash was a heartbreaking _______. All people on board were killed.", ["ceremony", "party", "estimation", "tragedy"], 3],
+    ["A/an ____________ is someone who helps and advises someone less experienced, guiding them in their personal and professional life.", ["helper", "mentor", "pilot", "guru"], 1]
+
+];
+
+const questionsData = rawData.map((item, index) => ({
+    id: index + 1,
+    text: item[0],
+    options: item[1],
+    correctAnswer: item[2],
+    feedback: "The correct answer is: " + item[1][item[2]]
+}));
+
+function loadQuestions() {
+    const container = document.getElementById('questions-container');
+    const nav = document.getElementById('quiz-nav');
+    
+    questionsData.forEach((q, index) => {
+        const qDiv = document.createElement('div');
+        qDiv.id = `q-${q.id}`;
+        qDiv.className = 'que multichoice not-answered';
+        
+        let optionsHtml = '';
+        q.options.forEach((opt, optIndex) => {
+            optionsHtml += `
+                <div class="r${optIndex % 2}">
+                    <input type="radio" name="q${q.id}_answer" value="${optIndex}" id="q${q.id}_opt${optIndex}">
+                    <label for="q${q.id}_opt${optIndex}" class="ms-1">${String.fromCharCode(97 + optIndex)}. ${opt}</label>
+                </div>`;
+        });
+
+        qDiv.innerHTML = `
+            <div class="info">
+                <h3 class="no">Question <span class="qno">${q.id}</span></h3>
+                <div class="state">Not yet answered</div>
+            </div>
+            <div class="content">
+                <div class="formulation">
+                    <div class="qtext">${q.text}</div>
+                    <fieldset class="answer">${optionsHtml}</fieldset>
+                    <button class="btn-check-answer" id="btn-${q.id}" onclick="checkAnswer(${q.id})">Check Answer</button>
+                </div>
+                <div id="outcome-${q.id}" class="outcome d-none"></div>
+            </div>`;
+        
+        container.appendChild(qDiv);
+
+        // إنشاء زر التنقل المماثل لمودل
+        const navBtn = document.createElement('a');
+        navBtn.id = `navbtn-${q.id}`;
+        navBtn.className = 'qnbutton';
+        navBtn.href = `#q-${q.id}`;
+        navBtn.innerHTML = `${q.id}<span class="trafficlight"></span>`;
+        nav.appendChild(navBtn);
+    });
+}
+
+function checkAnswer(id) {
+    const q = questionsData.find(item => item.id === id);
+    const selected = document.querySelector(`input[name="q${id}_answer"]:checked`);
+    const qDiv = document.getElementById(`q-${id}`);
+    const outcomeDiv = document.getElementById(`outcome-${id}`);
+    const navBtn = document.getElementById(`navbtn-${id}`);
+    const currentBtn = document.getElementById(`btn-${id}`);
+
+    if (!selected) {
+        alert("Please select an answer first!");
+        return;
+    }
+
+    const userIndex = parseInt(selected.value);
+    const isCorrect = userIndex === q.correctAnswer;
+    
+    outcomeDiv.classList.remove('d-none');
+    outcomeDiv.innerHTML = `<div class="feedback"><div class="rightanswer">${q.feedback}</div></div>`;
+
+    if (isCorrect) {
+        qDiv.className = 'que multichoice correct';
+        qDiv.querySelector('.state').innerText = 'Correct';
+        navBtn.classList.add('correct'); 
+    } else {
+        qDiv.className = 'que multichoice incorrect';
+        qDiv.querySelector('.state').innerText = 'Incorrect';
+        navBtn.classList.add('incorrect');
+    }
+
+    const inputs = document.querySelectorAll(`input[name="q${id}_answer"]`);
+    inputs.forEach(input => input.disabled = true);
+    currentBtn.disabled = true;
+    currentBtn.innerText = "Completed";
+}
+
+window.onload = loadQuestions;
+</script>
+
+</body>
+</html>
